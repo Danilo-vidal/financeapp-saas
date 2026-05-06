@@ -81,7 +81,7 @@ function Dashboard({ token, user, logout }) {
 
   async function load() {
     const [t, c, s] = await Promise.all([
-      api.get('/transactions', auth), api.get('/cards', auth), api.get('/summary', auth)
+      api.get('/api/transactions', auth), api.get('/api/cards', auth), api.get('/api/summary', auth)
     ]);
     setTransactions(t.data); setCards(c.data); setSummary(s.data);
   }
@@ -89,17 +89,17 @@ function Dashboard({ token, user, logout }) {
 
   async function save(e) {
     e.preventDefault();
-    await api.post('/transactions', { ...form, amount: Number(String(form.amount).replace(',','.')) }, auth);
+    await api.post('/api/transactions', { ...form, amount: Number(String(form.amount).replace(',','.')) }, auth);
     setForm({ ...form, description:'', amount:'' });
     load();
   }
 
   async function parseSmart() {
-    const { data } = await api.post('/smart-parse', { text: smartText }, auth);
+    const { data } = await api.post('/api/smart-parse', { text: smartText }, auth);
     setForm({ ...data, amount: String(data.amount) });
   }
 
-  async function remove(id) { await api.delete(`/transactions/${id}`, auth); load(); }
+  async function remove(id) { await api.delete(`/api/transactions/${id}`, auth); load(); }
 
   const dayData = useMemo(() => {
     const map = {};
